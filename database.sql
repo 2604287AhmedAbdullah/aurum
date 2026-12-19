@@ -21,3 +21,20 @@ CREATE TABLE users (
     role ENUM('customer', 'admin') NOT NULL DEFAULT 'customer',
     createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE categories (
+    categoryID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE products (
+    productID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    image VARCHAR(255) NOT NULL,
+    categoryID INT NOT NULL,
+    featured TINYINT(1) NOT NULL DEFAULT 0,
+    CONSTRAINT fk_products_category FOREIGN KEY (categoryID) REFERENCES categories(categoryID) ON DELETE CASCADE
+);
