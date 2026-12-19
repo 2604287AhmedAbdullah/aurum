@@ -48,4 +48,41 @@ $featuredProducts = $stmt->fetchAll();
     </div>
 </section>
 
+<section class="section">
+    <div class="container">
+        <div class="intro-box">
+            <h2>Welcome to Aurum Fine Jewelry</h2>
+            <p>
+                Founded by independent goldsmiths, Aurum blends traditional hand-forging techniques with clean modern silhouettes.
+                Every piece is hallmarked, ethically sourced, and finished in our studio for enduring beauty you can wear every day.
+            </p>
+            <a href="shop.php" class="btn">Visit the Shop</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Pieces</h2>
+            <p>Our most-requested signature designs, handcrafted in limited quantities.</p>
+        </div>
+
+        <div class="grid-4">
+            <?php foreach ($featuredProducts as $p): ?>
+                <article class="card">
+                    <img class="card-img" src="<?= e($p['image']) ?>" alt="<?= e($p['name']) ?>" <?= fallbackImgAttr() ?>>
+                    <div class="card-body">
+                        <span class="card-meta"><?= e($p['categoryName']) ?></span>
+                        <h3 class="card-title"><?= e($p['name']) ?></h3>
+                        <p class="card-desc"><?= e($p['description']) ?></p>
+                        <div class="card-price">$<?= number_format((float)$p['price'], 2) ?></div>
+                        <a href="shop.php" class="btn btn-sm btn-outline btn-block">Shop Now</a>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
