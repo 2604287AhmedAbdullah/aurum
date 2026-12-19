@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS jewelry_store CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE jewelry_store;
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS posts;
+DROP TABLE IF EXISTS messages;
+DROP TABLE IF EXISTS users;
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE users (
+    userID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(30) DEFAULT '',
+    address TEXT,
+    role ENUM('customer', 'admin') NOT NULL DEFAULT 'customer',
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
