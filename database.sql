@@ -100,3 +100,14 @@ INSERT INTO products (name, description, price, stock, image, categoryID, featur
 ('Solstice Diamond Studs', 'Classic four-prong basket studs featuring matched 0.5ct total weight diamonds.', 880.00, 11, 'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=700&q=80', 3, 0),
 ('Hammered Heritage Cuff', 'Artisan hand-hammered 18k gold vermeil open cuff with satin interior finish.', 340.00, 18, 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80', 4, 0),
 ('Opal & Gold Charm Bangle', 'Stackable hinged gold bangle accented with three iridescent Ethiopian opals.', 415.00, 16, 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80', 4, 0);
+
+INSERT INTO posts (title, description, image, postDate) VALUES
+('Autumn Gold Atelier Showcase', 'An intimate evening previewing our hand-forged 22k gold capsule inspired by architectural geometry and ancient coin artistry.', 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80', '2026-02-14'),
+('The Art of Ethically Sourced Diamonds', 'Go behind the bench with our master gemologists to see how every stone is graded, traced from mine to studio, and hand-set under magnification.', 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80', '2026-03-08'),
+('Bridal Lookbook: Timeless Solitaires', 'Explore delicate platinum bands, cathedral settings, and bespoke engraving options crafted for modern ceremonies.', 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=80', '2026-04-19'),
+('Pearl Harvesting & Care Guide', 'How to clean, store, and preserve the natural nacre luster of freshwater and Akoya pearl pieces for generations.', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80', '2026-05-22'),
+('Layering Chains Like a Stylist', 'Our guide to mixing textures, pendant weights, and 16-to-22-inch lengths without tangling.', 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80', '2026-07-11'),
+('Winter Gala High-Jewelry Exhibition', 'Highlights from our annual showroom exhibition featuring emerald suites, cuff bracelets, and bespoke sapphire chokers.', 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80', '2026-10-05');
+
+INSERT INTO messages (name, email, phone, subject, message) VALUES
+('Nadia Khan', 'nadia@example.com', '+1-555-0144', 'Custom Ring Sizing', 'Hello, can the Celeste Diamond Solitaire Ring be resized to a 5.5 before shipping?');
