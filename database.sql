@@ -76,3 +76,13 @@ CREATE TABLE messages (
     message TEXT NOT NULL,
     sentAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO users (name, email, password, phone, address, role) VALUES
+('Store Admin', 'admin@aurum.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1-555-0100', '100 Gold Avenue, Suite 1', 'admin'),
+('Sara Ahmed', 'customer@aurum.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1-555-0199', '42 Pearl Street, Apt 4B', 'customer');
+
+INSERT INTO categories (name) VALUES
+('Rings'),
+('Necklaces'),
+('Earrings'),
+('Bracelets');
