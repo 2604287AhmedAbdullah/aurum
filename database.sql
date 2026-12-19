@@ -38,3 +38,23 @@ CREATE TABLE products (
     featured TINYINT(1) NOT NULL DEFAULT 0,
     CONSTRAINT fk_products_category FOREIGN KEY (categoryID) REFERENCES categories(categoryID) ON DELETE CASCADE
 );
+
+CREATE TABLE orders (
+    orderID INT AUTO_INCREMENT PRIMARY KEY,
+    userID INT NOT NULL,
+    orderDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    totalAmount DECIMAL(10, 2) NOT NULL,
+    address TEXT NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'Pending',
+    CONSTRAINT fk_orders_user FOREIGN KEY (userID) REFERENCES users(userID) ON DELETE CASCADE
+);
+
+CREATE TABLE order_items (
+    itemID INT AUTO_INCREMENT PRIMARY KEY,
+    orderID INT NOT NULL,
+    productID INT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    CONSTRAINT fk_items_order FOREIGN KEY (orderID) REFERENCES orders(orderID) ON DELETE CASCADE,
+    CONSTRAINT fk_items_product FOREIGN KEY (productID) REFERENCES products(productID) ON DELETE CASCADE
+);
