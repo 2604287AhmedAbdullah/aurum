@@ -86,3 +86,9 @@ INSERT INTO categories (name) VALUES
 ('Necklaces'),
 ('Earrings'),
 ('Bracelets');
+
+INSERT INTO products (name, description, price, stock, image, categoryID, featured) VALUES
+('Celeste Diamond Solitaire Ring', '18k yellow gold band crowned with a 1.2ct ethically sourced round-cut diamond.', 1850.00, 8, 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80', 1, 1),
+('Aurelia Gold Pendant Necklace', 'Hand-forged 22k gold medallion suspended on a delicate diamond-cut cable chain.', 640.00, 15, 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80', 2, 1),
+('Lumina Freshwater Pearl Drops', 'Lustrous AAA freshwater pearls set beneath solid 14k gold lever-back hooks.', 320.00, 20, 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80', 3, 1),
+('Seraphina Tennis Bracelet', 'Continuous line of brilliant-cut cubic zirconia stones in sterling silver with rhodium finish.', 490.00, 12, 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80', 4, 1);
