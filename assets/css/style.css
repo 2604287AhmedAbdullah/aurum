@@ -531,3 +531,130 @@ img { max-width: 100%; display: block; }
     object-fit: cover;
     object-position: top;
 }
+
+/* ---------- Shop Toolbar & Cart ---------- */
+.shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.15rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    transition: all var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.filter-btn.active {
+    background: var(--tiffany);
+    border-color: var(--tiffany);
+    color: var(--ink);
+}
+
+.search-input {
+    padding: 0.55rem 0.75rem;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    min-width: 260px;
+    font-size: 0.82rem;
+    font-family: var(--font-sans);
+    background: transparent;
+    color: var(--ink);
+    transition: border-color var(--transition);
+}
+
+.search-input:focus {
+    outline: none;
+    border-bottom: 2px solid var(--tiffany-deep);
+}
+
+.shop-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2.25rem;
+    align-items: start;
+}
+
+.cart-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--tiffany);
+    padding: 1.75rem;
+    position: sticky;
+    top: 96px;
+}
+
+.cart-panel h2 {
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.qty-btn:hover {
+    background: var(--tiffany);
+    border-color: var(--tiffany);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin: 1.25rem 0;
+    color: var(--ink);
+}
