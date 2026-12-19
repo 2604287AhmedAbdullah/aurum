@@ -21,3 +21,28 @@ A full-stack luxury jewelry store website built with **HTML, CSS, JavaScript, PH
 - **Backend:** PHP 8+ (PDO with prepared statements, sessions)
 - **Database:** MySQL / MariaDB
 - **Local Server:** XAMPP (Apache + MySQL)
+
+## Project Structure
+
+```text
+jewelry_store/
+├── database.sql
+├── index.php
+├── about.php
+├── shop.php
+├── gallery.php
+├── contact.php
+├── register.php
+├── login.php
+├── logout.php
+├── admin.php
+├── includes/
+│   ├── db.php
+│   ├── header.php
+│   └── footer.php
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
+└── uploads/
