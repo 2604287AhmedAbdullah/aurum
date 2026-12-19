@@ -65,3 +65,114 @@ img { max-width: 100%; display: block; }
     padding-bottom: 5.5rem;
 }
 
+/* ---------- Header & Navigation ---------- */
+.site-header {
+    background: var(--bg);
+    border-top: 4px solid var(--tiffany);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    gap: 1.5rem;
+}
+
+.brand {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    color: var(--ink);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.brand span {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    color: var(--tiffany-dark);
+    margin-top: 0.35rem;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+}
+
+.main-nav a:not(.btn) {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    padding: 0.3rem 0;
+    position: relative;
+    transition: color var(--transition);
+}
+
+.main-nav a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--tiffany-deep);
+    transition: width var(--transition);
+}
+
+.main-nav a:not(.btn):hover,
+.main-nav a:not(.btn).active {
+    color: var(--tiffany-dark);
+}
+
+.main-nav a:not(.btn):hover::after,
+.main-nav a:not(.btn).active::after {
+    width: 100%;
+}
+
+.nav-user {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.cart-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tiffany);
+    color: var(--ink);
+    border-radius: 50%;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 0.25rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-left: 0.3rem;
+    vertical-align: middle;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.35rem 0.65rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
