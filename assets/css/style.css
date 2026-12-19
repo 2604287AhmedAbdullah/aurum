@@ -658,3 +658,64 @@ img { max-width: 100%; display: block; }
     margin: 1.25rem 0;
     color: var(--ink);
 }
+
+/* ---------- Forms ---------- */
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--tiffany);
+    padding: 2.25rem;
+}
+
+.auth-wrap {
+    max-width: 460px;
+    margin: 3.5rem auto 0;
+}
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-group label {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.45rem;
+    color: var(--ink);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--tiffany-deep);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1rem 0 1.4rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+}
+
+.checkbox-row input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--tiffany-deep);
+}
