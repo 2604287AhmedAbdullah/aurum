@@ -176,3 +176,96 @@ img { max-width: 100%; display: block; }
     font-size: 1.1rem;
     cursor: pointer;
 }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: #ffffff !important;
+    border: 1px solid var(--ink);
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--tiffany);
+    border-color: var(--tiffany);
+    color: var(--ink) !important;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    background: var(--bg);
+    color: var(--ink) !important;
+    border: 1px solid var(--ink);
+}
+
+.btn-outline:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff !important;
+}
+
+.btn-danger {
+    background: #8c1d18;
+    border-color: #8c1d18;
+    color: #ffffff !important;
+}
+
+.btn-danger:hover {
+    background: #661310;
+    border-color: #661310;
+    color: #ffffff !important;
+}
+
+.btn-sm {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ---------- Alerts & Validation ---------- */
+.alert {
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid transparent;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+.alert-error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-color: var(--error-border);
+}
+
+.field-error {
+    color: var(--error-text);
+    font-size: 0.72rem;
+    margin-top: 0.3rem;
+    display: block;
+}
