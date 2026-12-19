@@ -719,3 +719,127 @@ img { max-width: 100%; display: block; }
     height: 15px;
     accent-color: var(--tiffany-deep);
 }
+
+/* ---------- Gallery & Lightbox ---------- */
+.gallery-card {
+    cursor: pointer;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-content {
+    background: var(--surface);
+    border-top: 4px solid var(--tiffany);
+    max-width: 760px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.lightbox-content img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+}
+
+.lightbox-body {
+    padding: 2rem;
+    text-align: center;
+}
+
+.lightbox-body h2 {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid var(--border);
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.lightbox-close:hover {
+    background: var(--tiffany);
+}
+
+/* ---------- Tables & Badges ---------- */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+th, td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+
+th {
+    background: var(--tiffany-tint);
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+.thumb {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--tiffany-tint);
+    color: var(--tiffany-dark);
+    border: 1px solid var(--tiffany);
+}
+
+.map-frame {
+    width: 100%;
+    height: 320px;
+    border: 1px solid var(--border);
+    margin-top: 1.25rem;
+}
