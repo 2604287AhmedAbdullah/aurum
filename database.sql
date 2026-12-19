@@ -58,3 +58,21 @@ CREATE TABLE order_items (
     CONSTRAINT fk_items_order FOREIGN KEY (orderID) REFERENCES orders(orderID) ON DELETE CASCADE,
     CONSTRAINT fk_items_product FOREIGN KEY (productID) REFERENCES products(productID) ON DELETE CASCADE
 );
+
+CREATE TABLE posts (
+    postID INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(180) NOT NULL,
+    description TEXT NOT NULL,
+    image VARCHAR(255) NOT NULL,
+    postDate DATE NOT NULL
+);
+
+CREATE TABLE messages (
+    messageID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(30) DEFAULT '',
+    subject VARCHAR(180) NOT NULL,
+    message TEXT NOT NULL,
+    sentAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
