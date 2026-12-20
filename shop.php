@@ -21,6 +21,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
         setFlash('error', 'Your shopping cart is empty.');
         redirect('shop.php');
     }
+
+    try {
+        $pdo->beginTransaction();
+
+        $verifiedItems = [];
+        $totalAmount = 0.0;
+
+        $prodStmt = $pdo->prepare("SELECT productID, name, price, stock FROM products WHERE productID = ? FOR UPDATE");
+
+        foreach ($cartData as $item) {
+            $pid = (int)($item['id'] ?? 0);
+            $qty = (int)($item['qty'] ?? 0);
+            if ($pid <= 0 || $qty <= 0) {
+                throw new Exception('Invalid cart item detected.');
+            }
+
+            $prodStmt->execute([$pid]);
+            $dbProd = $prodStmt->fetch();
+            if (!$dbProd) {
+                throw new Exception('One of the products in your cart is no longer available.');
+            }
+            if ((int)$dbProd['stock'] < $qty) {
+                throw new Exception("Insufficient stock for {$dbProd['name']} (only {$dbProd['stock']} left).");
+            }
+
+            $unitPrice = (float)$dbProd['price'];
+            $totalAmount += $unitPrice * $qty;
+            $verifiedItems[] = [
+                'productID' => $pid,
+                'quantity'  => $qty,
+                'price'     => $unitPrice
+            ];
+        }
+
+        // Insert order
+        $orderStmt = $pdo->prepare("
+            INSERT INTO orders (userID, totalAmount, address, status)
+            VALUES (?, ?, ?, 'Pending')
+        ");
+        $orderStmt->execute([$_SESSION['user']['userID'], $totalAmount, $shippingAddress]);
+        $orderID = (int)$pdo->lastInsertId();
+
+        // Insert order_items and deduct stock
+        $itemStmt = $pdo->prepare("
+            INSERT INTO order_items (orderID, productID, quantity, price)
+            VALUES (?, ?, ?, ?)
+        ");
+        $stockStmt = $pdo->prepare("UPDATE products SET stock = stock - ? WHERE productID = ?");
+
+        foreach ($verifiedItems as $vi) {
+            $itemStmt->execute([$orderID, $vi['productID'], $vi['quantity'], $vi['price']]);
+            $stockStmt->execute([$vi['quantity'], $vi['productID']]);
+        }
+
+        $pdo->commit();
+        setFlash('success', "Order #{$orderID} placed successfully! Total: $" . number_format($totalAmount, 2));
+        redirect('shop.php');
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        setFlash('error', 'Checkout failed: ' . $e->getMessage());
+        redirect('shop.php');
+    }
 }
 
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll();
