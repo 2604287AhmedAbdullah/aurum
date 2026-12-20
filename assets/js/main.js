@@ -27,6 +27,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setInterval(() => showSlide(current + 1), 5000);
     }
+
+    /* ---------- Shopping Cart (localStorage) ---------- */
+    const CART_KEY = 'aurum_jewelry_cart';
+
+    const getCart = () => {
+        try {
+            return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        } catch {
+            return [];
+        }
+    };
+
+    const saveCart = (cart) => {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateNavBadge();
+    };
+
+    const updateNavBadge = () => {
+        const badge = document.getElementById('navCartCount');
+        if (!badge) return;
+        const count = getCart().reduce((sum, item) => sum + item.qty, 0);
+        badge.textContent = count;
+    };
+
+    // Clear cart if PHP flagged a completed order
+    if (document.body.dataset.clearCart === '1' || document.getElementById('clearCartFlag')) {
+        localStorage.removeItem(CART_KEY);
+    }
+    updateNavBadge();
+
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartJsonInput = document.getElementById('cartJsonInput');
+
+    const renderCart = () => {
+        if (!cartItemsEl || !cartTotalEl) return;
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            cartItemsEl.innerHTML = '<p style="color:#6c655c;">Your shopping cart is empty.</p>';
+            cartTotalEl.textContent = '$0.00';
+            if (cartJsonInput) cartJsonInput.value = '[]';
+            return;
+        }
+
+        let total = 0;
+        cartItemsEl.innerHTML = '';
+
+        cart.forEach((item) => {
+            const lineTotal = item.price * item.qty;
+            total += lineTotal;
+
+            const row = document.createElement('div');
+            row.className = 'cart-item';
+            row.innerHTML = `
+                <div>
+                    <strong>${escapeHtml(item.name)}</strong><br>
+                    <span>$${item.price.toFixed(2)} &times; ${item.qty}</span>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+                        <span>${item.qty}</span>
+                        <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+                        <button type="button" class="qty-btn" data-action="rem" data-id="${item.id}" title="Remove">&times;</button>
+                    </div>
+                </div>
+                <strong>$${lineTotal.toFixed(2)}</strong>
+            `;
+            cartItemsEl.appendChild(row);
+        });
+
+        cartTotalEl.textContent = '$' + total.toFixed(2);
+        if (cartJsonInput) cartJsonInput.value = JSON.stringify(cart);
+    };
     
     const showFieldError = (input, msg) => {
         let err = input.parentElement.querySelector('.field-error');
