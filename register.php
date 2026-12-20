@@ -18,6 +18,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         setFlash('error', 'Provide a valid name, email, and a password of at least 6 characters.');
     } elseif ($password !== $confirm) {
         setFlash('error', 'Passwords do not match.');
+    } else {
+        $check = $pdo->prepare("SELECT userID FROM users WHERE email = ?");
+        $check->execute([$email]);
+        if ($check->fetch()) {
+            setFlash('error', 'An account with this email already exists.');
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare("
+                INSERT INTO users (name, email, password, phone, address, role)
+                VALUES (?, ?, ?, ?, ?, 'customer')
+            ");
+            $stmt->execute([$name, $email, $hash, $phone, $address]);
+            setFlash('success', 'Registration successful! You can now log in.');
+            redirect('login.php');
+        }
     }
 }
 
