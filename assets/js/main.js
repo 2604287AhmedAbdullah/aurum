@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     document.querySelectorAll('form[data-validate]').forEach((form) => {
         form.addEventListener('submit', (e) => {
-            clearFormErrors();
+            clearFormErrors(form);
             let valid = true;
             const formType = form.dataset.validate;
 
