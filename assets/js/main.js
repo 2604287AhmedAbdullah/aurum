@@ -100,6 +100,64 @@ document.addEventListener('DOMContentLoaded', () => {
         cartTotalEl.textContent = '$' + total.toFixed(2);
         if (cartJsonInput) cartJsonInput.value = JSON.stringify(cart);
     };
+
+    const addToCart = (product) => {
+        const cart = getCart();
+        const existing = cart.find((i) => i.id === product.id);
+        if (existing) {
+            if (existing.qty < product.stock) {
+                existing.qty += 1;
+            } else {
+                alert(`Only ${product.stock} left in stock for ${product.name}.`);
+                return;
+            }
+        } else {
+            cart.push({ id: product.id, name: product.name, price: product.price, stock: product.stock, qty: 1 });
+        }
+        saveCart(cart);
+        renderCart();
+    };
+
+    document.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const stock = parseInt(btn.dataset.stock, 10) || 0;
+            if (stock <= 0) {
+                alert('This item is currently out of stock.');
+                return;
+            }
+            addToCart({
+                id: parseInt(btn.dataset.id, 10),
+                name: btn.dataset.name,
+                price: parseFloat(btn.dataset.price),
+                stock: stock
+            });
+        });
+    });
+
+    if (cartItemsEl) {
+        cartItemsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.qty-btn');
+            if (!btn) return;
+            const id = parseInt(btn.dataset.id, 10);
+            const action = btn.dataset.action;
+            let cart = getCart();
+            const item = cart.find((i) => i.id === id);
+            if (!item) return;
+
+            if (action === 'inc') {
+                if (item.qty < item.stock) item.qty += 1;
+                else alert(`Maximum available stock (${item.stock}) reached.`);
+            } else if (action === 'dec') {
+                item.qty -= 1;
+                if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+            } else if (action === 'rem') {
+                cart = cart.filter((i) => i.id !== id);
+            }
+            saveCart(cart);
+            renderCart();
+        });
+        renderCart();
+    }
     
     const showFieldError = (input, msg) => {
         let err = input.parentElement.querySelector('.field-error');
