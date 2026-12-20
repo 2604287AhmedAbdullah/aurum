@@ -273,6 +273,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 valid = false;
             }
 
+            // Registration password length & match
+            if (formType === 'register') {
+                const pwd = form.querySelector('input[name="password"]');
+                const confirm = form.querySelector('input[name="confirm_password"]');
+                if (pwd && pwd.value.length < 6) {
+                    showFieldError(pwd, 'Password must be at least 6 characters.');
+                    valid = false;
+                }
+                if (pwd && confirm && pwd.value !== confirm.value) {
+                    showFieldError(confirm, 'Passwords do not match.');
+                    valid = false;
+                }
+            }
+
+            // Checkout cart check
+            if (formType === 'checkout') {
+                const cart = getCart();
+                if (cart.length === 0) {
+                    alert('Your cart is empty. Add at least one item before checking out.');
+                    valid = false;
+                } else if (cartJsonInput) {
+                    cartJsonInput.value = JSON.stringify(cart);
+                }
+            }
+
             if (!valid) e.preventDefault();
         });
     });
