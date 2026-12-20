@@ -201,6 +201,32 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) {
         searchInput.addEventListener('input', applyShopFilters);
     }
+
+    /* ---------- Gallery Lightbox Modal ---------- */
+    const lightbox = document.getElementById('galleryLightbox');
+    if (lightbox) {
+        const lbImg = document.getElementById('lbImage');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbDate = document.getElementById('lbDate');
+        const lbDesc = document.getElementById('lbDesc');
+        const lbClose = document.getElementById('lbClose');
+
+        document.querySelectorAll('.gallery-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                lbImg.src = card.dataset.image;
+                lbImg.alt = card.dataset.title;
+                lbTitle.textContent = card.dataset.title;
+                lbDate.textContent = card.dataset.date;
+                lbDesc.textContent = card.dataset.description;
+                lightbox.classList.add('open');
+            });
+        });
+
+        const closeLightbox = () => lightbox.classList.remove('open');
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    }
     
     const showFieldError = (input, msg) => {
         let err = input.parentElement.querySelector('.field-error');
