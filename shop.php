@@ -2,6 +2,27 @@
 $pageTitle = 'Shop';
 require_once __DIR__ . '/includes/db.php';
 
+// Handle Checkout Submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
+    if (!isLoggedIn()) {
+        setFlash('error', 'You must be logged in to complete checkout.');
+        redirect('login.php');
+    }
+
+    $shippingAddress = trim($_POST['address'] ?? '');
+    $cartData = json_decode($_POST['cart_json'] ?? '[]', true);
+
+    if ($shippingAddress === '') {
+        setFlash('error', 'Please enter a valid shipping address.');
+        redirect('shop.php');
+    }
+
+    if (!is_array($cartData) || count($cartData) === 0) {
+        setFlash('error', 'Your shopping cart is empty.');
+        redirect('shop.php');
+    }
+}
+
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll();
 $products = $pdo->query("
     SELECT p.*, c.name AS categoryName
@@ -63,6 +84,36 @@ require_once __DIR__ . '/includes/header.php';
                     No jewelry matched your search or filter.
                 </p>
             </div>
+
+            <aside class="cart-panel">
+                <h2 style="margin-bottom:0.8rem;">Your Cart</h2>
+                <div id="cartItems"></div>
+
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+
+                <?php if (isLoggedIn()): ?>
+                    <form method="POST" action="shop.php" data-validate="checkout">
+                        <input type="hidden" name="place_order" value="1">
+                        <input type="hidden" name="cart_json" id="cartJsonInput" value="[]">
+
+                        <div class="form-group">
+                            <label for="checkoutAddress">Shipping Address</label>
+                            <textarea id="checkoutAddress" name="address" rows="3" data-required="true"
+                                      placeholder="Street, City, Postal Code"><?= e($_SESSION['user']['address'] ?? '') ?></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-block">Complete Checkout</button>
+                    </form>
+                <?php else: ?>
+                    <div class="alert alert-error" style="margin-top:0.5rem;">
+                        Please <a href="login.php" style="text-decoration:underline;font-weight:700;">log in</a> or
+                        <a href="register.php" style="text-decoration:underline;font-weight:700;">register</a> to check out.
+                    </div>
+                <?php endif; ?>
+            </aside>
         </div>
     </div>
 </section>
