@@ -158,6 +158,49 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         renderCart();
     }
+
+    /* ---------- Shop Category Filter & Search ---------- */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('shopSearch');
+    const productCards = document.querySelectorAll('.product-card');
+    let activeCategory = 'all';
+
+    const applyShopFilters = () => {
+        const term = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach((card) => {
+            const cat = card.dataset.category;
+            const name = (card.dataset.name || '').toLowerCase();
+            const desc = (card.dataset.desc || '').toLowerCase();
+
+            const matchCategory = activeCategory === 'all' || cat === activeCategory;
+            const matchSearch = term === '' || name.includes(term) || desc.includes(term);
+
+            if (matchCategory && matchSearch) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        const emptyMsg = document.getElementById('noProductsMsg');
+        if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    };
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.dataset.category;
+            applyShopFilters();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyShopFilters);
+    }
     
     const showFieldError = (input, msg) => {
         let err = input.parentElement.querySelector('.field-error');
