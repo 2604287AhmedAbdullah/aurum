@@ -59,6 +59,26 @@ require_once __DIR__ . '/includes/header.php';
                     <button type="submit" class="btn btn-block">Send Message</button>
                 </form>
             </div>
+
+            <div class="form-card">
+                <h2 style="margin-bottom:1rem;">Visit Our Boutique</h2>
+                <p><strong>Address:</strong> 100 Gold Avenue, Suite 1, Downtown Jewelers District</p>
+                <p style="margin-top:0.5rem;"><strong>Phone:</strong> +1 (555) 010-2026</p>
+                <p style="margin-top:0.5rem;"><strong>Email:</strong> concierge@aurum.com</p>
+
+                <h3 style="margin-top:1.4rem; margin-bottom:0.4rem;">Opening Hours</h3>
+                <p>Monday – Friday: 10:00 AM – 7:00 PM</p>
+                <p>Saturday: 11:00 AM – 6:00 PM</p>
+                <p>Sunday: Closed</p>
+
+                <iframe
+                    class="map-frame"
+                    title="Boutique Location Map"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=Fifth%20Avenue%20New%20York&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
         </div>
     </div>
 </section>
