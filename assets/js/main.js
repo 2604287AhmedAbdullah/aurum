@@ -315,4 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!valid) e.preventDefault();
         });
     });
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 });
