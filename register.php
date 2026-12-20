@@ -6,6 +6,21 @@ if (isLoggedIn()) {
     redirect('shop.php');
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name     = trim($_POST['name'] ?? '');
+    $email    = strtolower(trim($_POST['email'] ?? ''));
+    $phone    = trim($_POST['phone'] ?? '');
+    $address  = trim($_POST['address'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirm  = $_POST['confirm_password'] ?? '';
+
+    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 6) {
+        setFlash('error', 'Provide a valid name, email, and a password of at least 6 characters.');
+    } elseif ($password !== $confirm) {
+        setFlash('error', 'Passwords do not match.');
+    }
+}
+
 require_once __DIR__ . '/includes/header.php';
 ?>
 
