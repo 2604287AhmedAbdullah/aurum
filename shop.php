@@ -2,6 +2,8 @@
 $pageTitle = 'Shop';
 require_once __DIR__ . '/includes/db.php';
 
+$clearCartFlag = false;
+
 // Handle Checkout Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
     if (!isLoggedIn()) {
@@ -76,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
         }
 
         $pdo->commit();
+        $_SESSION['clear_cart_once'] = true;
         setFlash('success', "Order #{$orderID} placed successfully! Total: $" . number_format($totalAmount, 2));
         redirect('shop.php');
     } catch (Exception $e) {
@@ -85,6 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
         setFlash('error', 'Checkout failed: ' . $e->getMessage());
         redirect('shop.php');
     }
+}
+
+if (!empty($_SESSION['clear_cart_once'])) {
+    $clearCartFlag = true;
+    unset($_SESSION['clear_cart_once']);
 }
 
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll();
@@ -97,6 +105,10 @@ $products = $pdo->query("
 
 require_once __DIR__ . '/includes/header.php';
 ?>
+
+<?php if ($clearCartFlag): ?>
+    <div id="clearCartFlag" hidden></div>
+<?php endif; ?>
 
 <section class="section">
     <div class="container">
