@@ -13,6 +13,38 @@ require_once __DIR__ . '/includes/header.php';
     <div class="form-card">
         <h1 style="margin-bottom:0.4rem;">Create Account</h1>
         <p style="color:#6c655c; margin-bottom:1.4rem;">Register to shop and place orders.</p>
+
+        <form method="POST" action="register.php" data-validate="register" novalidate>
+            <div class="form-group">
+                <label for="rName">Full Name *</label>
+                <input type="text" id="rName" name="name" data-required="true" value="<?= e($_POST['name'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label for="rEmail">Email *</label>
+                <input type="email" id="rEmail" name="email" data-required="true" value="<?= e($_POST['email'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label for="rPhone">Phone *</label>
+                <input type="text" id="rPhone" name="phone" data-required="true" value="<?= e($_POST['phone'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label for="rAddress">Shipping Address *</label>
+                <textarea id="rAddress" name="address" rows="2" data-required="true"><?= e($_POST['address'] ?? '') ?></textarea>
+            </div>
+            <div class="form-group">
+                <label for="rPassword">Password (min 6 chars) *</label>
+                <input type="password" id="rPassword" name="password" data-required="true">
+            </div>
+            <div class="form-group">
+                <label for="rConfirm">Confirm Password *</label>
+                <input type="password" id="rConfirm" name="confirm_password" data-required="true">
+            </div>
+            <button type="submit" class="btn btn-block">Register</button>
+        </form>
+
+        <p style="margin-top:1rem; text-align:center; font-size:0.9rem;">
+            Already have an account? <a href="login.php" style="color:#b08434; font-weight:600;">Log in</a>
+        </p>
     </div>
 </div>
 
