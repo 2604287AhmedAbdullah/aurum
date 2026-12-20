@@ -298,6 +298,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            // Admin product numeric validation
+            if (formType === 'product') {
+                const price = form.querySelector('input[name="price"]');
+                const stock = form.querySelector('input[name="stock"]');
+                if (price && (isNaN(parseFloat(price.value)) || parseFloat(price.value) <= 0)) {
+                    showFieldError(price, 'Price must be greater than 0.');
+                    valid = false;
+                }
+                if (stock && (isNaN(parseInt(stock.value, 10)) || parseInt(stock.value, 10) < 0)) {
+                    showFieldError(stock, 'Stock cannot be negative.');
+                    valid = false;
+                }
+            }
+
             if (!valid) e.preventDefault();
         });
     });
