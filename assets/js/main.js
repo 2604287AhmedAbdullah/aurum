@@ -29,6 +29,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
+            // Email check
+            form.querySelectorAll('input[type="email"]').forEach((field) => {
+                if (field.value.trim() && !emailRegex.test(field.value.trim())) {
+                    showFieldError(field, 'Please enter a valid email address.');
+                    valid = false;
+                }
+            });
+
+            // Phone check
+            const phoneField = form.querySelector('input[name="phone"]');
+            if (phoneField && phoneField.value.trim() && !/^[0-9+\-\s()]{7,20}$/.test(phoneField.value.trim())) {
+                showFieldError(phoneField, 'Enter a valid phone number (7–20 digits/symbols).');
+                valid = false;
+            }
+
             if (!valid) e.preventDefault();
         });
     });
