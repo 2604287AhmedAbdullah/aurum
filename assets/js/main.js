@@ -5,6 +5,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (menuToggle && mainNav) {
         menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
     }
+
+    /* ---------- Home Hero Image Slider ---------- */
+    const slider = document.getElementById('heroSlider');
+    if (slider) {
+        const slides = slider.querySelectorAll('.slide');
+        const dots = slider.querySelectorAll('.slider-dot');
+        let current = 0;
+
+        const showSlide = (index) => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === current));
+            dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        };
+
+        const prevBtn = slider.querySelector('.prev');
+        const nextBtn = slider.querySelector('.next');
+        if (prevBtn) prevBtn.addEventListener('click', () => showSlide(current - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showSlide(current + 1));
+        dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
+
+        setInterval(() => showSlide(current + 1), 5000);
+    }
     
     const showFieldError = (input, msg) => {
         let err = input.parentElement.querySelector('.field-error');
