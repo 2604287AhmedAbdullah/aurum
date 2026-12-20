@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
 
+// ------------------------------------------------------------
+// 1. Standalone Admin Login (when accessed directly via URL)
+// ------------------------------------------------------------
 $adminLoginError = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_login'])) {
     $email    = trim($_POST['email'] ?? '');
